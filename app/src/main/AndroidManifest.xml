@@ -714,7 +714,6 @@
                 <action android:name="io.github.adityasys.allegromusic.widget.SHUFFLE" />
                 <action android:name="io.github.adityasys.allegromusic.widget.REPEAT" />
                 <action android:name="io.github.adityasys.allegromusic.widget.SKIP_TO_QUEUE_ITEM" />
-                <action android:name="com.music.echo.widget.SKIP_TO_QUEUE_ITEM" />
                 <action android:name="io.github.adityasys.allegromusic.widget.UPDATE_WIDGET" />
             </intent-filter>
             <meta-data
