@@ -3,7 +3,7 @@ name: Allegro Music Android
 on:
   push:
     branches: [main]
-    paths: ['**/*.kt', '**/*.kts', 'app/**', 'gradle/**', 'gradlew', 'gradle.properties']
+    paths-ignore: ['**.md', 'LICENSE']
   pull_request:
   workflow_dispatch:
 
@@ -25,7 +25,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Set up Android SDK
         run: |
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" "build-tools;36.0.0" "ndk;28.2.13676358"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;36.0.0" "ndk;28.2.13676358"
       - name: Build universal debug APK
         run: ./gradlew --max-workers=2 :app:assembleUniversalFossDebug
       - uses: actions/upload-artifact@v4
