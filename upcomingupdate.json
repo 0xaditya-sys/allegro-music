@@ -14,6 +14,7 @@
     "Echo Wrapped Redesign & Listening Age: 18-slide vertical story experience covering Intro Track, Total Minutes & habits, Listening Age (#1006) with returning-user guess-before-reveal, 6 Sound Statuses with custom Canvas art, interactive tap-to-sample Top 5 Genres, Top Songs & Top 3 Song Journeys with discovery dates, flippable Top Album Crate, Top Playlists, Podcast Stats, rich Artist Stats & shareable Top Artist Trading Cards, Listening Place, Year as a Book, multi-year Time Machine, month-by-month Listening Receipts across all categories, Artist/Podcast Thank You cards, and per-slide + summary poster sharing (#1010, #1006)"
   ],
   "bug_fixes": [
+    "Use Android Gradle Plugin automatic debug signing on a clean checkout.",
     "Reference the Allegro adaptive icon background through a color resource.",
     "Use a compatible D8 compiler for Kotlin 2.4 dependencies and limit build memory usage in CI.",
     "Update localized Allegro labels and remove the old widget queue action.",
