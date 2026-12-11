@@ -3,6 +3,7 @@ package echo.music.iad1tya.ui.screens
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -19,23 +20,24 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import coil3.compose.AsyncImage
 import echo.music.iad1tya.BuildConfig
 import echo.music.iad1tya.R
 
 @Composable
 fun WelcomeDialog(onDismissRequest: () -> Unit) {
   val uriHandler = LocalUriHandler.current
+  val maintainer = stringResource(R.string.developer_name)
 
   Dialog(
     onDismissRequest = onDismissRequest,
@@ -54,44 +56,22 @@ fun WelcomeDialog(onDismissRequest: () -> Unit) {
             .padding(vertical = 20.dp, horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
       ) {
-        // Main Header
         WelcomeAppCard()
 
-        WelcomeSectionCard(title = "Allegro Music") {
+        WelcomeSectionCard(title = stringResource(R.string.allegro_project)) {
           WelcomeActionRow(
-            icon = painterResource(R.drawable.github),
-            title = "Project and source code",
-            subtitle = "0xaditya-sys/allegro-music",
-            onClick = { uriHandler.openUri("https://github.com/0xaditya-sys/allegro-music") },
+            icon = painterResource(R.drawable.person),
+            title = stringResource(R.string.allegro_maintainer, maintainer),
+            subtitle = "github.com/$maintainer",
+            onClick = { uriHandler.openUri("https://github.com/$maintainer") },
           )
           WelcomeDivider()
           WelcomeActionRow(
             icon = painterResource(R.drawable.github),
-            title = "Based on Echo Music",
-            subtitle = "By Aditya and contributors · GPLv3",
-            onClick = { uriHandler.openUri("https://github.com/EchoMusicApp/Echo-Music") },
+            title = stringResource(R.string.allegro_source),
+            subtitle = "$maintainer/allegro-music",
+            onClick = { uriHandler.openUri("https://github.com/$maintainer/allegro-music") },
           )
-        }
-
-        Spacer(modifier = Modifier.height(4.dp))
-
-        Button(
-          onClick = { uriHandler.openUri("https://github.com/0xaditya-sys/allegro-music") },
-          modifier = Modifier.fillMaxWidth().height(50.dp),
-          shape = RoundedCornerShape(16.dp),
-          colors =
-            ButtonDefaults.buttonColors(
-              containerColor = MaterialTheme.colorScheme.surfaceVariant,
-              contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-            ),
-        ) {
-          Icon(
-            painter = painterResource(id = R.drawable.star),
-            contentDescription = null,
-            modifier = Modifier.size(20.dp),
-          )
-          Spacer(modifier = Modifier.width(8.dp))
-          Text("Star the Repo", fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
         }
 
         Button(
@@ -127,18 +107,17 @@ private fun WelcomeAppCard() {
       horizontalAlignment = Alignment.CenterHorizontally,
       verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-      val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
-      AsyncImage(
-        model = R.mipmap.ic_launcher,
+      Image(
+        painter = painterResource(R.drawable.allegro_mark),
         contentDescription = null,
         modifier =
           Modifier.size(100.dp)
             .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.surfaceContainer),
+            .background(colorResource(R.color.allegro_launcher_background)),
       )
       Spacer(Modifier.height(4.dp))
       Text(
-        text = "Allegro Music",
+        text = stringResource(R.string.app_name),
         style = MaterialTheme.typography.titleLarge,
         fontWeight = FontWeight.Bold,
         color = MaterialTheme.colorScheme.onSurface,

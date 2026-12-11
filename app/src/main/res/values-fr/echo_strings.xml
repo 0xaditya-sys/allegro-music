@@ -566,7 +566,7 @@
     <string name="eq_preset_dirac_game">Dirac Jeu</string>
     <string name="eq_enable_title">Égaliseur</string>
     <string name="eq_enable_summary">Activer ou désactiver le traitement audio professionnel</string>
-    <string name="eq_label_echo">Signature Echo</string>
+    <string name="eq_label_echo">Signature Allegro</string>
     <string name="eq_label_dolby">Dolby Atmos</string>
     <string name="eq_label_dirac">Dirac Audio</string>
     <string name="eq_reset">Réinitialiser</string>

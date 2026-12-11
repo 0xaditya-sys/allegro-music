@@ -302,7 +302,7 @@ fun SettingsScreen(
           isHighlighted = (highlightKey == systemUpdateText),
           icon =
             painterResource(
-              if (isUpdateAvailable) R.drawable.ic_launcher_nobg else R.drawable.update,
+              if (isUpdateAvailable) R.drawable.allegro_symbol else R.drawable.update,
             ),
           title = { Text(systemUpdateText) },
           description =

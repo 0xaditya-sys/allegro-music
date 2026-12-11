@@ -6,6 +6,7 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -25,12 +26,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -57,6 +55,9 @@ fun AboutScreen(
   highlightKey: String? = null,
 ) {
   val uriHandler = LocalUriHandler.current
+  val maintainer = stringResource(R.string.developer_name)
+  val profile = "https://github.com/$maintainer"
+  val project = "$profile/allegro-music"
 
   data class Contributor(val login: String, val avatarUrl: String, val htmlUrl: String)
   var contributors by remember { mutableStateOf<List<Contributor>>(emptyList()) }
@@ -84,7 +85,7 @@ fun AboutScreen(
       }
     }
   }
-  val context = LocalContext.current
+
 
   Scaffold(
     modifier = Modifier.fillMaxSize(),
@@ -138,7 +139,28 @@ fun AboutScreen(
         ),
       verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-      item { AboutAppCard() }
+      item { AboutAppCard(maintainer) }
+
+      item {
+        Material3SettingsGroup(
+          title = stringResource(R.string.allegro_project),
+          items =
+            listOf(
+              Material3SettingsItem(
+                icon = painterResource(R.drawable.person),
+                title = { Text(stringResource(R.string.allegro_maintainer, maintainer)) },
+                description = { Text("github.com/$maintainer") },
+                onClick = { uriHandler.openUri(profile) },
+              ),
+              Material3SettingsItem(
+                icon = painterResource(R.drawable.github),
+                title = { Text(stringResource(R.string.allegro_source)) },
+                description = { Text("$maintainer/allegro-music") },
+                onClick = { uriHandler.openUri(project) },
+              ),
+            ),
+        )
+      }
 
       if (contributors.isNotEmpty()) {
         item {
@@ -166,38 +188,35 @@ fun AboutScreen(
 
       item {
         Material3SettingsGroup(
-          title = "Project",
+          title = stringResource(R.string.allegro_credits),
           items =
             listOf(
               Material3SettingsItem(
-                icon = painterResource(R.drawable.github),
-                title = { Text("Allegro Music") },
-                description = { Text("Source code and issues") },
-                onClick = { uriHandler.openUri("https://github.com/0xaditya-sys/allegro-music") },
+                icon = painterResource(R.drawable.info),
+                title = { Text(stringResource(R.string.license)) },
+                description = { Text(stringResource(R.string.allegro_license_summary)) },
+                onClick = { uriHandler.openUri("$project/blob/main/LICENSE") },
               ),
               Material3SettingsItem(
                 icon = painterResource(R.drawable.github),
                 title = { Text("Echo Music") },
-                description = { Text("Original app by Aditya and contributors") },
+                description = { Text("Original Android app by Aditya and contributors") },
                 onClick = { uriHandler.openUri("https://github.com/EchoMusicApp/Echo-Music") },
               ),
             ),
         )
       }
-
     }
   }
 }
 
 @Composable
-private fun AboutAppCard() {
+private fun AboutAppCard(maintainer: String) {
   Column(
     modifier = Modifier.fillMaxWidth().padding(vertical = 28.dp, horizontal = 20.dp),
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.spacedBy(8.dp),
   ) {
-    val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
-
     var isEasterEggActive by remember { mutableStateOf(false) }
     val rotation by
       animateFloatAsState(
@@ -239,14 +258,14 @@ private fun AboutAppCard() {
     ) {
       if (rotation <= 90f) {
         Image(
-          painter = painterResource(R.drawable.ic_launcher_nobg),
+          painter = painterResource(R.drawable.allegro_mark),
           contentDescription = null,
-          colorFilter = ColorFilter.tint(if (isDark) Color.White else Color(0xFFEA3829)),
-          modifier = Modifier.fillMaxSize(),
+          modifier = Modifier.fillMaxSize().background(colorResource(R.color.allegro_launcher_background)),
         )
       } else {
         coil3.compose.AsyncImage(
-          model = "https://avatars.githubusercontent.com/u/147871321?v=4",
+          model = "https://github.com/$maintainer.png?size=256",
+          error = painterResource(R.drawable.person),
           contentDescription = null,
           modifier =
             Modifier.fillMaxSize().graphicsLayer { rotationY = 180f }, // Un-flip the backside image
@@ -258,7 +277,7 @@ private fun AboutAppCard() {
     Spacer(Modifier.height(4.dp))
 
     Text(
-      text = if (rotation <= 90f) "Allegro Music" else "Based on Echo Music",
+      text = if (rotation <= 90f) stringResource(R.string.app_name) else "@$maintainer",
       style = MaterialTheme.typography.titleLarge,
       fontWeight = FontWeight.Bold,
       color = MaterialTheme.colorScheme.onSurface,

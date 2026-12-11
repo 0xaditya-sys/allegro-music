@@ -172,7 +172,7 @@ internal fun WrappedShareCard(
       }
       Spacer(Modifier.height(dims.d(12)))
       Text(
-        "ECHO MUSIC  ·  ${data.yearLabel.uppercase()} WRAPPED",
+        "ALLEGRO MUSIC  ·  ${data.yearLabel.uppercase()} WRAPPED",
         style = labelStyle(dims.s(7f), 700),
         color = theme.composeSecondary.copy(alpha = 0.8f),
         modifier = Modifier.fillMaxWidth(),
@@ -233,7 +233,7 @@ private fun CardBackground(
 private fun CardHeader(data: WrappedData, theme: WrappedPosterTheme, dims: CardDims) {
   Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
     Image(
-      painter = painterResource(R.drawable.ic_launcher_nobg),
+      painter = painterResource(R.drawable.allegro_symbol),
       contentDescription = null,
       colorFilter = ColorFilter.tint(theme.composeHeadline),
       modifier = Modifier.size(dims.d(20)),
@@ -694,7 +694,7 @@ private fun SlideHighlightLayout(
         )
       WrappedSlideKind.TIME_MACHINE ->
         QuadPoster(
-          "ECHO TIME MACHINE",
+          "ALLEGRO TIME MACHINE",
           "Since ${data.timeMachine.memberSinceLabel}",
           data.timeMachine.growthLabel,
           data.timeMachine.years.takeLast(4).map {
@@ -738,7 +738,7 @@ private fun SlideHighlightLayout(
           listOf(
             data.thankYouNote.artistMessage,
             data.thankYouNote.topPodcastShowName?.let { "Host shoutout: $it" }
-              ?: "Here's to next year on Echo!",
+              ?: "Here's to next year on Allegro Music!",
           ),
         )
       WrappedSlideKind.ARTIST_TRADING_CARDS -> {
@@ -767,7 +767,7 @@ private fun SlideHighlightLayout(
       }
       WrappedSlideKind.SUMMARY_POSTER ->
         QuadPoster(
-          "ECHO WRAPPED ${data.yearLabel}",
+          "ALLEGRO WRAPPED ${data.yearLabel}",
           data.topSong?.title ?: "-",
           data.topArtist?.title ?: "-",
           listOf(

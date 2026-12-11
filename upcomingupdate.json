@@ -1,5 +1,6 @@
 {
   "features": [
+    "Allegro Music 1.4.12 adds maintainer and project links to Welcome and About, with a dedicated open-source credits section.",
     "Allegro Music fork with a new launcher, app ID, project links, and independent update feed.",
     "Local Taste Engine: Offline, account-free algorithmic recommendation engine with skip tracking and taste mix generation",
     "Local Taste Engine (Slice 2): Multi-source Last.fm recommendation pipeline (similar tracks, similar artists, top genres) with 1-hour taste snapshot caching and additive scoring bonuses",
@@ -14,6 +15,7 @@
     "Echo Wrapped Redesign & Listening Age: 18-slide vertical story experience covering Intro Track, Total Minutes & habits, Listening Age (#1006) with returning-user guess-before-reveal, 6 Sound Statuses with custom Canvas art, interactive tap-to-sample Top 5 Genres, Top Songs & Top 3 Song Journeys with discovery dates, flippable Top Album Crate, Top Playlists, Podcast Stats, rich Artist Stats & shareable Top Artist Trading Cards, Listening Place, Year as a Book, multi-year Time Machine, month-by-month Listening Receipts across all categories, Artist/Podcast Thank You cards, and per-slide + summary poster sharing (#1010, #1006)"
   ],
   "bug_fixes": [
+    "Use the Allegro mark in player placeholders, notifications and Wrapped cards, and correct localized app and maintainer names.",
     "Use Android Gradle Plugin automatic debug signing on a clean checkout.",
     "Reference the Allegro adaptive icon background through a color resource.",
     "Use a compatible D8 compiler for Kotlin 2.4 dependencies and limit build memory usage in CI.",

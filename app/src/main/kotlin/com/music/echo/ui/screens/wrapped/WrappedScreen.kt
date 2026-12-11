@@ -847,7 +847,7 @@ private fun StoryHeader(
     verticalAlignment = Alignment.CenterVertically,
   ) {
     Image(
-      painter = painterResource(R.drawable.ic_launcher_nobg),
+      painter = painterResource(R.drawable.allegro_symbol),
       contentDescription = "Allegro Music",
       colorFilter = ColorFilter.tint(tint),
       modifier = Modifier.size(22.dp),
@@ -940,7 +940,7 @@ private fun InsufficientDataView(
       verticalArrangement = Arrangement.Center,
     ) {
       Image(
-        painter = painterResource(R.drawable.ic_launcher_nobg),
+        painter = painterResource(R.drawable.allegro_symbol),
         contentDescription = "Allegro Music",
         colorFilter = ColorFilter.tint(palette.accent),
         modifier = Modifier.size(64.dp),

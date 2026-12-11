@@ -1,6 +1,6 @@
 # Allegro Music · Android fork
 
-The original Echo Music notes below describe the upstream base. Allegro uses io.github.adityasys.allegromusic, retaining the echo.music.iad1tya Kotlin namespace. Its adaptive launcher uses a white A with a mint note on violet. The welcome and About cards link to both projects. Use the Allegro repository for updates. Build universalFossDebug with JDK 21 and Android SDK 37.0. See SETUP.md for local configuration.
+The original Echo Music notes below describe the upstream base. Allegro uses io.github.adityasys.allegromusic, retaining the echo.music.iad1tya Kotlin namespace. Its adaptive launcher uses a white A with a mint note on violet. The welcome and About cards use the violet Allegro launcher mark, the maintainer profile and project links. About groups GPLv3 and original project attribution under Open-source credits. Use the monochrome allegro_symbol for notifications, player placeholders and Wrapped cards. Use the Allegro repository for updates. Build universalFossDebug with JDK 21 and Android SDK 37.0. See SETUP.md for local configuration.
 
 # Echo Music Design Guidelines
 

@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Allegro Music</string>
+    <string name="developer_name" translatable="false">0xaditya-sys</string>
+    <string name="allegro_maintainer">Maintained by @%1$s</string>
+    <string name="allegro_project">Allegro Music on GitHub</string>
+    <string name="allegro_credits">Open-source credits</string>
+    <string name="allegro_source">Source code and issues</string>
+    <string name="allegro_license_summary">You can share and modify this app under GPLv3. It comes without warranty.</string>
 </resources>

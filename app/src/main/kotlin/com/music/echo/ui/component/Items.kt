@@ -832,7 +832,7 @@ fun PlaylistListItem(
               stringResource(R.string.offline) -> R.drawable.offline
               stringResource(R.string.cached_playlist) -> R.drawable.cached
               stringResource(R.string.uploaded_playlist) -> R.drawable.backup
-              else -> if (autoPlaylist) R.drawable.trending_up else R.drawable.ic_launcher_nobg
+              else -> if (autoPlaylist) R.drawable.trending_up else R.drawable.allegro_symbol
             }
           Icon(
             painter = painterResource(painter),
@@ -941,7 +941,7 @@ fun PlaylistGridItem(
               stringResource(R.string.offline) -> R.drawable.offline
               stringResource(R.string.cached_playlist) -> R.drawable.cached
               stringResource(R.string.uploaded_playlist) -> R.drawable.backup
-              else -> if (autoPlaylist) R.drawable.trending_up else R.drawable.ic_launcher_nobg
+              else -> if (autoPlaylist) R.drawable.trending_up else R.drawable.allegro_symbol
             }
           Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
             Icon(
@@ -1544,8 +1544,8 @@ fun PlaylistThumbnail(
             .build(),
         contentDescription = null,
         contentScale = if (cropAlbumArt) ContentScale.Crop else ContentScale.Fit,
-        placeholder = painterResource(R.drawable.ic_launcher_nobg),
-        error = painterResource(R.drawable.ic_launcher_nobg),
+        placeholder = painterResource(R.drawable.allegro_symbol),
+        error = painterResource(R.drawable.allegro_symbol),
         modifier = Modifier.size(size).clip(shape),
       )
     else ->
@@ -1563,8 +1563,8 @@ fun PlaylistThumbnail(
                   .build(),
               contentDescription = null,
               contentScale = if (cropAlbumArt) ContentScale.Crop else ContentScale.Fit,
-              placeholder = painterResource(R.drawable.ic_launcher_nobg),
-              error = painterResource(R.drawable.ic_launcher_nobg),
+              placeholder = painterResource(R.drawable.allegro_symbol),
+              error = painterResource(R.drawable.allegro_symbol),
               modifier = Modifier.align(alignment).size(size / 2),
             )
           }
@@ -1707,7 +1707,7 @@ fun SwipeToSongBox(
           )
         else
           Quadruple(
-            R.drawable.ic_launcher_nobg,
+            R.drawable.allegro_symbol,
             MaterialTheme.colorScheme.primary,
             MaterialTheme.colorScheme.onPrimary,
             Alignment.CenterEnd,
