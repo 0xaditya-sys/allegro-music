@@ -4,6 +4,17 @@ An Android music player maintained by [@0xaditya-sys](https://github.com/0xadity
 
 Play music from your device, organize playlists, follow word-by-word lyrics and fine-tune the sound with the equalizer. Allegro also supports listening rooms, crossfade, home-screen widgets and playback handoff.
 
+## Moments and Director
+
+Open **Moments & Director** from either player menu while a song is playing on this device.
+
+- In **Capture**, drag the handles or tap **Set start** and **Set end** at the playhead. A section must last at least one second. **Loop selection** continues when you close the panel. Reopen it and tap **Stop loop** to finish.
+- Name the section and its collection, then tap **Save Moment**. Open **Library → Moments** to play individual sections or a whole collection. Use the arrows to rearrange it and the pencil to rename a Moment or change its collection.
+- **Share** sends the title and time range. YouTube tracks include a link to the start time. Local tracks share text only. No audio is copied.
+- In **Director**, set the playback range to skip the intro or outro. Choose how many times to play a section in total, select a saved Moment or adjust the handles, and pick a song-specific EQ preset. Tap **Save Director**. **Reset** restores ordinary playback and the global EQ without deleting saved Moments.
+
+Moments and Director settings live on this device. Playback needs access to the original track. A temporary loop takes priority over a queued Moment, and a queued Moment takes priority over Director timing. Start the full song to hear its arrangement. Timing controls are for seekable music on this device and are suspended during casting and listening rooms.
+
 ## Install on Android
 
 Allegro Music runs on Android 8.0 and later. Open the [Android builds](https://github.com/0xaditya-sys/allegro-music/actions/workflows/android.yml), select a successful run and download **Allegro-Music-universal-debug**. Extract the ZIP and open the APK on your device.

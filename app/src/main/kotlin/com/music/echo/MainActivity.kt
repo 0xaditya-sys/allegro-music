@@ -194,6 +194,7 @@ import echo.music.iad1tya.playback.DownloadUtil
 import echo.music.iad1tya.playback.MusicService
 import echo.music.iad1tya.playback.MusicService.MusicBinder
 import echo.music.iad1tya.playback.PlayerConnection
+import echo.music.iad1tya.extensions.toMediaItem
 import echo.music.iad1tya.playback.queues.ListQueue
 import echo.music.iad1tya.playback.queues.YouTubeQueue
 import echo.music.iad1tya.ui.component.*
@@ -2174,11 +2175,15 @@ class MainActivity : ComponentActivity() {
                     delay(100)
                     attempts++
                   }
+                  val first = queue.firstOrNull()?.toMediaMetadata()
+                  val seconds = uri.getQueryParameter("t")?.removeSuffix("s")?.toLongOrNull()
                   playerConnection?.playQueue(
-                    YouTubeQueue(
-                      WatchEndpoint(videoId = queue.firstOrNull()?.id, playlistId = playlistId),
-                      queue.firstOrNull()?.toMediaMetadata(),
-                    ),
+                    if (first != null && playlistId == null && seconds != null &&
+                      seconds in 1L..86400L && (first.duration <= 0 || seconds < first.duration)) {
+                      ListQueue(items = listOf(first.toMediaItem()), position = seconds * 1000)
+                    } else {
+                      YouTubeQueue(WatchEndpoint(videoId = first?.id, playlistId = playlistId), first)
+                    }
                   )
                 }
               }

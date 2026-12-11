@@ -372,6 +372,9 @@ fun PlayerMenu(
     }
   }
 
+  var showMoments by rememberSaveable { mutableStateOf(false) }
+  if (showMoments) MomentsDialog { showMoments = false }
+
   var showSongDnaDialog by rememberSaveable { mutableStateOf(false) }
 
   if (showSongDnaDialog) {
@@ -563,6 +566,13 @@ fun PlayerMenu(
             }
 
             val isInLibrary = librarySong?.song?.inLibrary != null
+            add(
+              Material3MenuItemData(
+                title = { Text("Moments & Director") },
+                icon = { Icon(painterResource(R.drawable.tune), contentDescription = null) },
+                onClick = { showMoments = true },
+              ),
+            )
             val infiniteTransition = rememberInfiniteTransition()
             val animatedColor by
               infiniteTransition.animateColor(

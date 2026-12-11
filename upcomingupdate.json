@@ -1,5 +1,7 @@
 {
   "features": [
+    "Allegro Moments lets you loop a section, save it in an ordered collection and share the timestamp.",
+    "Director remembers intro and outro trims, chorus repeats and equalizer presets for each song.",
     "Allegro Music 1.4.12 adds maintainer and project links to Welcome and About, with a dedicated open-source credits section.",
     "Allegro Music fork with a new launcher, app ID, project links, and independent update feed.",
     "Local Taste Engine: Offline, account-free algorithmic recommendation engine with skip tracking and taste mix generation",

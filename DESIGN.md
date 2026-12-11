@@ -1,5 +1,11 @@
 # Allegro Music · Android fork
 
+## Moments and Director
+
+Both player menus open the same rounded Material 3 panel in `ui/menu/MomentsDialog.kt`. Library opens its Saved tab. Keep Capture, Saved and Director in one row of scrollable chips, with an active loop stop control above each tab. Range cards use a shared dual-handle timeline and playhead buttons. Named collections use ordered cards with accessible actions.
+
+`MomentRules.kt` holds serializable local state and per-pass timing decisions. `MomentController.kt` attaches ranges to individual queue items and runs on the playback service main thread. Keep full song timestamps for lyrics and seeking. The service bypasses crossfade for timed entries and resolves song EQ overrides without changing the global preset. Tests live in `MomentRulesTest.kt`.
+
 The original Echo Music notes below describe the upstream base. Allegro uses io.github.adityasys.allegromusic, retaining the echo.music.iad1tya Kotlin namespace. Its adaptive launcher uses a white A with a mint note on violet. The welcome and About cards use the violet Allegro launcher mark, the maintainer profile and project links. About groups GPLv3 and original project attribution under Open-source credits. Use the monochrome allegro_symbol for notifications, player placeholders and Wrapped cards. Use the Allegro repository for updates. Build universalFossDebug with JDK 21 and Android SDK 37.0. See SETUP.md for local configuration.
 
 # Echo Music Design Guidelines

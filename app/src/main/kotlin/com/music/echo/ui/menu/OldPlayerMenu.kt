@@ -254,6 +254,9 @@ fun OldPlayerMenu(
     }
   }
 
+  var showMoments by rememberSaveable { mutableStateOf(false) }
+  if (showMoments) MomentsDialog { showMoments = false }
+
   var showSongDnaDialog by rememberSaveable { mutableStateOf(false) }
 
   if (showSongDnaDialog) {
@@ -380,6 +383,13 @@ fun OldPlayerMenu(
       Material3MenuGroup(
         items =
           buildList {
+            add(
+              Material3MenuItemData(
+                title = { Text("Moments & Director") },
+                icon = { Icon(painterResource(R.drawable.tune), contentDescription = null) },
+                onClick = { showMoments = true },
+              ),
+            )
             val infiniteTransition = rememberInfiniteTransition()
             val animatedColor by
               infiniteTransition.animateColor(

@@ -417,6 +417,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
     }
 
   private var scope = CoroutineScope(Dispatchers.Main + SupervisorJob())
+  val moments by lazy { MomentController(this, ::scheduleCrossfade) }
   private val autoDownloadMutex = Mutex()
   private val pendingAutoDownloads = mutableSetOf<String>()
   /** Retries scheduled per liked song whose automatic download failed; only touched by its collector. */
@@ -1040,7 +1041,15 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
     initializeCast()
 
     scope.launch {
-      eqProfileRepository.activeProfile.collect { profile ->
+      combine(
+        eqProfileRepository.activeProfile,
+        eqProfileRepository.profiles,
+        currentMediaMetadata,
+        moments.state,
+      ) { global, profiles, song, studio ->
+        val id = studio.rules[song?.id]?.profileId
+        directorPresets.find { it.id == id } ?: profiles.find { it.id == id } ?: global
+      }.distinctUntilChanged().collect { profile ->
         if (profile != null) {
           val result = dspController.applyProfile(profile)
           if (result.isSuccess && player.playbackState == Player.STATE_READY && player.isPlaying) {
@@ -2512,7 +2521,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
     automixItems.value = emptyList()
     val persistShuffleAcrossQueues = dataStore.get(PersistentShuffleAcrossQueuesKey, false)
     val previousShuffleEnabled = player.shuffleModeEnabled
-    if (!persistShuffleAcrossQueues) {
+    if (!persistShuffleAcrossQueues || queue is MomentQueue) {
       player.shuffleModeEnabled = false
     }
 
@@ -3500,6 +3509,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
     mediaItem: MediaItem?,
     reason: Int,
   ) {
+    moments.transition()
     // Our own Next/Previous skips (runWithSkipFade) handle their fade themselves.
     if (!inOwnSkip) {
       val skipPending = pendingSkip != null && skipFadeJob?.isActive == true
@@ -3548,7 +3558,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
       val wasAutoTransition = reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO
       val completionRatio =
         if (durationMs > 0L) trackedAccumulatedPlayMs.toFloat() / durationMs else 0f
-      val wasSkip = !wasAutoTransition && completionRatio < 0.85f
+      val wasSkip = !wasAutoTransition && !moments.advancing && completionRatio < 0.85f
       val wasFlowBrowse =
         currentQueue is MusicFlowQueue &&
           trackedAccumulatedPlayMs < MusicFlowQueue.BROWSE_SKIP_THRESHOLD_MS
@@ -3749,6 +3759,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
    * regular load-more keeps extending it afterwards.
    */
   private fun extendQueueWithRelated() {
+    if (currentQueue is MomentQueue) return
     // Pause at end of the queue asks to stop there, not to continue it.
     // Also, active Spotify playlist queues must not be overridden by YouTube radio recommendations.
     if (
@@ -3956,6 +3967,13 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
     player: Player,
     events: Player.Events,
   ) {
+    if (events.containsAny(
+        Player.EVENT_IS_PLAYING_CHANGED, Player.EVENT_PLAYBACK_STATE_CHANGED,
+        Player.EVENT_MEDIA_ITEM_TRANSITION, EVENT_TIMELINE_CHANGED, EVENT_POSITION_DISCONTINUITY,
+        Player.EVENT_PLAYBACK_PARAMETERS_CHANGED, Player.EVENT_PLAY_WHEN_READY_CHANGED,
+      )) {
+      moments.refresh()
+    }
     screenOffVolumeKeyController?.update(
       playWhenReady = player.playWhenReady,
       playbackState = player.playbackState,
@@ -5511,6 +5529,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
   }
 
   private fun saveQueueToDisk() {
+    if (currentQueue is MomentQueue) return
     if (!queueRestored) {
       Timber.tag(TAG).d("Skipping saveQueueToDisk - queue has not been restored yet")
       return
@@ -5608,6 +5627,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
   }
 
   override fun onDestroy() {
+    moments.stop()
     isRunning = false
     instanceRef = null
     savePodcastPosition()
@@ -6131,6 +6151,9 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
     crossfadeTriggerJob = null
     releasePrebuffered()
     if (pauseAtEndOwner != null && pauseAtEndOwner === currentQueue) return
+    if (moments.loop.value != null || moments.needsTimeline(player.currentMediaItem)) return
+    val following = player.nextMediaItemIndex
+    if (following >= 0 && moments.needsTimeline(player.getMediaItemAt(following))) return
     if (
       !crossfadeEnabled || player.duration == C.TIME_UNSET || player.duration <= crossfadeDuration
     )

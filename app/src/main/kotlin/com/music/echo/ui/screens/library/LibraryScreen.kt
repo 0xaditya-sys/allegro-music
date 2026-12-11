@@ -117,6 +117,11 @@ fun LibraryScreen(navController: NavController) {
     }
   }
 
+  var showMoments by rememberSaveable { mutableStateOf(false) }
+  if (showMoments) {
+    echo.music.iad1tya.ui.menu.MomentsDialog(openSaved = true) { showMoments = false }
+  }
+
   var showFabMenu by remember { mutableStateOf(false) }
   var showImportMenu by remember { mutableStateOf(false) }
   var showYoutubeImportDialog by remember { mutableStateOf(false) }
@@ -172,6 +177,9 @@ fun LibraryScreen(navController: NavController) {
           },
           modifier = Modifier.weight(1f),
         )
+        androidx.compose.material3.TextButton(onClick = { showMoments = true }) {
+          Text("Moments")
+        }
       }
     }
 
