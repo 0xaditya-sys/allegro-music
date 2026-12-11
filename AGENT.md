@@ -1,6 +1,6 @@
 # Allegro Music · Android fork
 
-The original Echo Music notes below describe the upstream base. Allegro uses io.github.adityasys.allegromusic, retaining the echo.music.iad1tya Kotlin namespace. Its adaptive launcher uses a white A with a mint note on violet. The welcome and About cards link to both projects. Use the Allegro repository for updates. Build universalFossDebug with JDK 21 and Android SDK 37.0. See SETUP.md for local configuration.
+The original Echo Music notes below describe the upstream base. Allegro uses io.github.adityasys.allegromusic, retaining the echo.music.iad1tya Kotlin namespace. Its adaptive launcher uses a white A with a mint note on violet. The welcome and About cards link to both projects. Use the Allegro repository for updates. Build universalFossDebug with JDK 21 and Android SDK 37.0. Set minorApiLevel to 0 in each Android module so Gradle locates platforms/android-37.0. See SETUP.md for local configuration.
 
 # AGENT.md - Echo Music
 
@@ -309,7 +309,7 @@ Play Services Auth, Google Drive API) are effectively always active now;
 new Google-Play-Services-dependent code no longer needs flavor gating, but
 keep using `gmsImplementation` in `build.gradle.kts` for consistency and in
 case a FOSS flavor is reintroduced later.
-min/target/compile SDK: `minSdk 26`, `targetSdk 36`, `compileSdk 36`.
+min/target/compile SDK: `minSdk 26`, `targetSdk 36`, `compileSdk 37.0`.
 NDK `27.0.12077973`. JDK 21 (kotlin/java toolchain).
 
 ## Config & secrets

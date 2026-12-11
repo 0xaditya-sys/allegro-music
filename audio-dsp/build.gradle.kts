@@ -7,7 +7,9 @@ plugins {
 
 android {
   namespace = "echo.music.dsp.audio"
-  compileSdk = 37
+  compileSdk {
+    version = release(37) { minorApiLevel = 0 }
+  }
   defaultConfig {
     minSdk = 26
   }
