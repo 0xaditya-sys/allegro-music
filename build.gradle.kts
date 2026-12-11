@@ -15,6 +15,8 @@ buildscript {
         maven { setUrl("https://maven.aliyun.com/repository/public") }
     }
     dependencies {
+        // D8 must understand the Kotlin 2.4 metadata used by runtime libraries.
+        classpath("com.android.tools:r8:9.1.57")
         classpath(libs.gradle)
         classpath(kotlin("gradle-plugin", libs.versions.kotlin.get()))
         classpath("com.google.gms:google-services:4.6.0")

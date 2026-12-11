@@ -1,6 +1,6 @@
 # Allegro Music · Android fork
 
-The original Echo Music notes below describe the upstream base. Allegro uses io.github.adityasys.allegromusic, retaining the echo.music.iad1tya Kotlin namespace. Its adaptive launcher uses a white A with a mint note on violet. The welcome and About cards link to both projects. Use the Allegro repository for updates. Build universalFossDebug with JDK 21 and Android SDK 37.0. Set minorApiLevel to 0 in each Android module so Gradle locates platforms/android-37.0. See SETUP.md for local configuration.
+The original Echo Music notes below describe the upstream base. Allegro uses io.github.adityasys.allegromusic, retaining the echo.music.iad1tya Kotlin namespace. Its adaptive launcher uses a white A with a mint note on violet. The welcome and About cards link to both projects. Use the Allegro repository for updates. Build universalFossDebug with JDK 21 and Android SDK 37.0. Set minorApiLevel to 0 in each Android module so Gradle locates platforms/android-37.0. The build pins R8 9.1.57 for dependencies compiled with Kotlin 2.4. CI runs the compiler in-process. See SETUP.md for local configuration.
 
 # AGENT.md - Echo Music
 

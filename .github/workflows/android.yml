@@ -14,24 +14,39 @@ jobs:
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
       - name: Set up Android SDK
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;36.0.0" "ndk;28.2.13676358"
       - name: Build universal debug APK
-        run: ./gradlew --max-workers=2 :app:assembleUniversalFossDebug
-      - uses: actions/upload-artifact@v4
+        run: |
+          ./gradlew --console=plain --max-workers=2 \
+            -Pkotlin.compiler.execution.strategy=in-process \
+            '-Dorg.gradle.jvmargs=-Xmx7g -Xss4m -XX:MaxMetaspaceSize=1g -XX:ActiveProcessorCount=3 -Dfile.encoding=UTF-8' \
+            :app:assembleUniversalFossDebug > "$RUNNER_TEMP/android-build.log" 2>&1 || {
+              grep -m 25 -E '^e: |^ERROR|^FAILURE|Exception|^error:|FAILED' "$RUNNER_TEMP/android-build.log" | cut -c1-450 || true
+              tail -100 "$RUNNER_TEMP/android-build.log" | cut -c1-450
+              exit 1
+            }
+          tail -5 "$RUNNER_TEMP/android-build.log"
+      - uses: actions/upload-artifact@v6
         with:
           name: Allegro-Music-universal-debug
           path: app/build/outputs/apk/**/*.apk
           if-no-files-found: error
       - name: Run unit tests
-        run: ./gradlew --max-workers=2 :core:testDebugUnitTest :lyrics:testDebugUnitTest :app:testUniversalFossDebugUnitTest
+        run: |
+          ./gradlew --max-workers=2 -Pkotlin.compiler.execution.strategy=in-process \
+            '-Dorg.gradle.jvmargs=-Xmx7g -Xss4m -XX:MaxMetaspaceSize=1g -XX:ActiveProcessorCount=3 -Dfile.encoding=UTF-8' \
+            :core:testDebugUnitTest :lyrics:testDebugUnitTest :app:testUniversalFossDebugUnitTest
