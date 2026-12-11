@@ -48,7 +48,7 @@ private fun Moment.item(): MediaItem {
 private fun MediaItem.section() =
   mediaMetadata.extras?.takeIf { it.containsKey(END) }?.let { Section(it.getLong(START), it.getLong(END)) }
 
-class MomentQueue(title: String, moments: List<Moment>) :
+class MomentQueue(title: String, moments: List<Moment>, val finite: Boolean = false) :
   Queue by ListQueue(title, moments.map { it.item() }, position = moments.first().section.start)
 
 class MomentController(
@@ -142,10 +142,15 @@ class MomentController(
       is CueAction.Seek -> player.seekTo(action.position)
       is CueAction.Finish -> {
         passage = null
+        val finite = (service.activeQueue.value as? MomentQueue)?.finite == true
         when {
-          player.repeatMode == Player.REPEAT_MODE_ONE -> player.seekTo(action.restart)
-          player.hasNextMediaItem() -> {
-            val next = player.nextMediaItemIndex
+          finite && player.currentMediaItemIndex >= player.mediaItemCount - 1 -> {
+            player.pause()
+            player.seekTo(action.restart)
+          }
+          !finite && player.repeatMode == Player.REPEAT_MODE_ONE -> player.seekTo(action.restart)
+          finite || player.hasNextMediaItem() -> {
+            val next = if (finite) player.currentMediaItemIndex + 1 else player.nextMediaItemIndex
             val target = player.getMediaItemAt(next)
             val start = target.section()?.start ?: saved.value.rules[target.mediaId]?.intro ?: 0L
             advancing = true

@@ -1,5 +1,11 @@
 # Allegro Music · Android fork
 
+## Explore Allegro
+
+Home has a dark gradient Explore card below the filter row. Library has a compact spark button. Both open the two-column Explore grid of eight labeled color tiles. Each mode has a back control and a close action. Both player menus also open Pulse directly. Pulse uses a black landscape-aware canvas, circular artwork, two spectrum layouts and optional controls.
+
+The app's `explore` package owns the catalog snapshot, discovery algorithms, UI and FFT. Load Room data off the main thread. Language detection uses metadata hints. Pulse attaches a read-only PCM callback only while visible. Journey and game previews use finite Moment queues. Preview restoration checks ownership before changing playback. DNA comparison stays local and shares artist fingerprints only on request. Test these flows with `DiscoveryTest` and `MomentRulesTest`.
+
 ## Moments and Director
 
 Both player menus open the same rounded Material 3 panel in `ui/menu/MomentsDialog.kt`. Library opens its Saved tab. Keep Capture, Saved and Director in one row of scrollable chips, with an active loop stop control above each tab. Range cards use a shared dual-handle timeline and playhead buttons. Named collections use ordered cards with accessible actions.

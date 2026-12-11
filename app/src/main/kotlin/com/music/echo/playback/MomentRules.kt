@@ -79,7 +79,8 @@ class Passage(private val rule: Arrangement, private val cue: Section?, private 
 
   fun next(position: Long, duration: Long): CueAction? {
     if (duration < 1000) return null
-    val segment = loop ?: cue
+    // Provider lengths are often rounded to whole seconds. Keep finite clips bounded.
+    val segment = loop ?: cue?.let { it.copy(end = minOf(it.end, duration)) }
     val window = segment ?: Section(rule.intro, rule.outro.takeIf { it > 0 } ?: duration)
     if (!window.valid(duration)) return null
     val last = previous

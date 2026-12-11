@@ -177,6 +177,7 @@ fun LibraryScreen(navController: NavController) {
           },
           modifier = Modifier.weight(1f),
         )
+        echo.music.iad1tya.explore.ExploreButton(compact = true)
         androidx.compose.material3.TextButton(onClick = { showMoments = true }) {
           Text("Moments")
         }

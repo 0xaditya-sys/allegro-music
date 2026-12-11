@@ -873,6 +873,10 @@ fun HomeScreen(
           )
         }
 
+        if (!isPodcastPage) {
+          item(key = "allegro_explore") { echo.music.iad1tya.explore.ExploreButton() }
+        }
+
         // The Podcast chip opens with the user's own podcasts; the music Home stays free of them.
         if (isPodcastPage) {
           podcastHome(

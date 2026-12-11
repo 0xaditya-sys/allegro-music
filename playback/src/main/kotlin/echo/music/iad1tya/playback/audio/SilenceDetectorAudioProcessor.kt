@@ -22,6 +22,9 @@ class SilenceDetectorAudioProcessor(
   private var outputBuffer: ByteBuffer = EMPTY_BUFFER
   private var inputEnded = false
 
+  // Read-only tap on the playback thread. No additional buffer or work when Pulse is closed.
+  @Volatile var spectrumTap: ((ByteBuffer, Int, Int) -> Unit)? = null
+
   @Volatile var instantModeEnabled: Boolean = false
 
   @Volatile private var consecutiveSilentFrames: Long = 0
@@ -50,6 +53,9 @@ class SilenceDetectorAudioProcessor(
       return
     }
 
+    if (sampleRate > 0 && channelCount > 0) {
+      spectrumTap?.invoke(inputBuffer, sampleRate, channelCount)
+    }
     if (instantModeEnabled && sampleRate > 0 && channelCount > 0) {
       detectSilence(inputBuffer)
     } else {

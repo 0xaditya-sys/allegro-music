@@ -569,6 +569,8 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
   private val _playerFlow = MutableStateFlow<ExoPlayer?>(null)
   val playerFlow = _playerFlow.asStateFlow()
 
+  internal fun pulseProcessor(owner: Player) = playerSilenceProcessors[owner]
+
   private val playerSilenceProcessors = HashMap<Player, SilenceDetectorAudioProcessor>()
   private val playerDuckProcessors = HashMap<Player, AutomixDuckAudioProcessor>()
   private val playerStereoWideners = HashMap<Player, StereoWidenerAudioProcessor>()

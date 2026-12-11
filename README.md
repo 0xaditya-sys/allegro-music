@@ -4,6 +4,23 @@ An Android music player maintained by [@0xaditya-sys](https://github.com/0xadity
 
 Play music from your device, organize playlists, follow word-by-word lyrics and fine-tune the sound with the equalizer. Allegro also supports listening rooms, crossfade, home-screen widgets and playback handoff.
 
+## Explore Allegro
+
+Tap **Explore Allegro** on Home or the spark icon in Library. These features use your on-device catalog and listening history. Playback still needs access to the original songs.
+
+| Mode | How to use it |
+| --- | --- |
+| Blend | Choose up to four playlists, groups or languages. Adjust weights, artist spacing, familiarity and tempo when BPM measurements exist. Save a blend to reuse it. Discovery favors tracks in your catalog with no recorded plays. Language hints come from metadata and writing systems and may be incomplete. |
+| Pulse | Open **Pulse visualizer** in the player menu. Switch between spectrum bars and a ring, adjust intensity, enable the black OLED background or tap the artwork to hide controls. Uses decoded PCM audio while visible. Casting, offload and direct USB output can bypass that audio path. |
+| Rewind | Pick a month, revisit this date in earlier years or rediscover favorites untouched for 60 days. Use the plus button to add a private note. Notes are stored separately from history. Clear the note and save to delete it. |
+| Rush | Hear a one, three or five second clip, then choose the song. A round uses up to ten distinct titles. Your best score stays on this device. |
+| Journey | Pick 1–360 minutes. Allegro first tries whole songs and can trim the final song to fit. Duration is an estimate at normal speed with no buffering or pauses. |
+| DNA | Review and optionally send a code representing up to 20 top artists. Paste a friend's code to see the overlap and play shared artists. Fingerprints can be matched against known artist names. |
+| Flashback | Try “last Friday night”, “yesterday morning”, a month and year, or an artist plus words from your notes. Search uses local history and English time expressions. |
+| Surprise | Listen without seeing the title or cover, then like or pass to reveal the song. Tracks with fewer plays come first. |
+
+Rush and Surprise temporarily play clips on this device. Android media notifications may reveal track details. Leaving the game restores the previous queue unless you started other playback.
+
 ## Moments and Director
 
 Open **Moments & Director** from either player menu while a song is playing on this device.

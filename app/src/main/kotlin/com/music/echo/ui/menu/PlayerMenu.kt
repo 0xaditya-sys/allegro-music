@@ -372,6 +372,13 @@ fun PlayerMenu(
     }
   }
 
+  var showPulse by rememberSaveable { mutableStateOf(false) }
+  if (showPulse) {
+    echo.music.iad1tya.explore.ExploreDialog(echo.music.iad1tya.explore.Mode.PULSE) {
+      showPulse = false
+    }
+  }
+
   var showMoments by rememberSaveable { mutableStateOf(false) }
   if (showMoments) MomentsDialog { showMoments = false }
 
@@ -566,6 +573,13 @@ fun PlayerMenu(
             }
 
             val isInLibrary = librarySong?.song?.inLibrary != null
+            add(
+              Material3MenuItemData(
+                title = { Text("Pulse visualizer") },
+                icon = { Icon(painterResource(R.drawable.graphic_eq), contentDescription = null) },
+                onClick = { showPulse = true },
+              ),
+            )
             add(
               Material3MenuItemData(
                 title = { Text("Moments & Director") },

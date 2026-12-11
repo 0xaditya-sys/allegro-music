@@ -1303,6 +1303,12 @@ interface DatabaseDao {
   @Query("SELECT * FROM event ORDER BY rowId ASC LIMIT 1")
   fun firstEvent(): Flow<EventWithSong?>
 
+  @Query("SELECT * FROM event ORDER BY timestamp DESC")
+  suspend fun listeningTimeline(): List<Event>
+
+  @Query("SELECT * FROM beat_info WHERE bpm > 0")
+  suspend fun measuredTempos(): List<BeatInfoEntity>
+
   @Query("SELECT COUNT(*) FROM event") fun eventCount(): Flow<Int>
 
   @Transaction @Query("DELETE FROM event") fun clearListenHistory()
