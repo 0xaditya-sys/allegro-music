@@ -2,6 +2,8 @@
 
 An Android music player maintained by [@0xaditya-sys](https://github.com/0xaditya-sys).
 
+**[Download the Android APK · v1.6.0](https://github.com/0xaditya-sys/allegro-music/releases/download/v1.6.0/Allegro-Music-1.6.0-debug.apk)** · [Release notes](https://github.com/0xaditya-sys/allegro-music/releases/tag/v1.6.0)
+
 Play music from your device, organize playlists, follow word-by-word lyrics and fine-tune the sound with the equalizer. Allegro also supports listening rooms, crossfade, home-screen widgets and playback handoff.
 
 ## Explore Allegro
@@ -34,9 +36,9 @@ Moments and Director settings live on this device. Playback needs access to the 
 
 ## Install on Android
 
-Allegro Music runs on Android 8.0 and later. Open the [Android builds](https://github.com/0xaditya-sys/allegro-music/actions/workflows/android.yml), select a successful run and download **Allegro-Music-universal-debug**. Extract the ZIP and open the APK on your device.
+On Android 8.0 or later, [download Allegro-Music-1.6.0-debug.apk](https://github.com/0xaditya-sys/allegro-music/releases/download/v1.6.0/Allegro-Music-1.6.0-debug.apk) and open the file to install Allegro Music.
 
-GitHub signs each clean debug build with a temporary key. Installing an update over an existing copy requires a matching signing key.
+This universal debug build uses a temporary GitHub Actions signing key. Android requires matching keys for an in-place update. Back up your data before uninstalling a copy signed with a different key.
 
 ## Build from source
 
